@@ -8,6 +8,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.Density
 import com.iregina.jesuswords.ui.share.ShareFlowScreen
 import com.iregina.jesuswords.ui.share.ShareImage
@@ -162,6 +164,20 @@ class ScreenshotTest {
         shoot("30_share_flow_en") {
             ShareFlowScreen(content.wordFor(today)!!, s, onSelectWallpaper = {}, onClose = {})
         }
+    }
+
+    @Test fun shareFlow_afterTappingAnotherWallpaper() {
+        val s = state("sunrise_chapel", AppLanguage.ENGLISH)
+        preloadWallpaper(s.wallpaper.id)
+        compose.setContent {
+            ShareFlowScreen(content.wordFor(today)!!, s, onSelectWallpaper = {}, onClose = {})
+        }
+        compose.waitForIdle()
+        compose.onNodeWithText("River of Life").performClick()
+        compose.waitForIdle()
+        compose.waitUntil(20_000) { ImageCache.inFlight.get() == 0 }
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("build/screenshots/33_share_flow_after_tap_river.png")
     }
 
     private fun shareImage(name: String, language: AppLanguage, wallpaperId: String, verseId: Int) {
