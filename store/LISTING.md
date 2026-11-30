@@ -8,7 +8,7 @@ Everything to copy into Play Console. Limits are Google Play's: title 30, short 
 | Short description (80 max) | `Daily words of Jesus in English & Tamil, with favourites, sharing and themes.` (77) |
 | Category | Lifestyle (same as iOS). Books & Reference also fits. |
 | Tags | Religion & spirituality / Bible |
-| Contact email | reginasabina3579@gmail.com |
+| Contact email | reginasubha@gmail.com |
 | Website | https://istalin2020.github.io/Claude_Jesus-Words/ |
 | Privacy policy URL | the page made from `docs/privacy-policy.html` (see the setup guide) |
 | App icon (512×512 PNG) | `store/play_icon_512.png` |
