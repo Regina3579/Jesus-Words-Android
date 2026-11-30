@@ -97,4 +97,8 @@ tasks.withType<Test>().configureEach {
     // Roborazzi writes the PNGs when this is set (no Gradle plugin needed).
     systemProperty("roborazzi.test.record", "true")
     maxHeapSize = "3g"
+    testLogging {
+        events("failed")
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
 }
