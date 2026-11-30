@@ -38,6 +38,15 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // Signed with your own upload key when you build the bundle for Google Play
+            // (Android Studio: Build > Generate Signed App Bundle).
+        }
+        // Exactly the Play release build (shrunk and optimised by R8), but signed with the
+        // debug key so it can be installed on a test phone before uploading.
+        create("releaseTest") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += "release"
         }
     }
 

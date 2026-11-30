@@ -24,6 +24,9 @@ jobs:
       - name: Build debug APK
         run: ./gradlew assembleDebug --stacktrace
 
+      - name: Build release bundle (R8) and a test-signed release APK
+        run: ./gradlew bundleRelease assembleReleaseTest --stacktrace
+
       - name: Unit + screenshot tests
         run: ./gradlew testDebugUnitTest --stacktrace
 
@@ -32,6 +35,8 @@ jobs:
         run: |
           mkdir -p out
           cp app/build/outputs/apk/debug/app-debug.apk out/JesusWords-preview.apk || true
+          cp app/build/outputs/apk/releaseTest/app-releaseTest.apk out/JesusWords-release-test.apk || true
+          mkdir -p out/store && cp app/build/store-screenshots/*.png out/store/ 2>/dev/null || true
           cp app/build/screenshots/*.png out/ 2>/dev/null || true
           ls -la out
 
@@ -51,7 +56,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete android-preview --yes --cleanup-tag || true
-          gh release create android-preview out/* \
+          gh release create android-preview out/*.apk out/*.png out/store/*.png \
             --prerelease \
             --target "$GITHUB_SHA" \
             --title "Android preview (${GITHUB_SHA::7})" \
