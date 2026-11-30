@@ -5,8 +5,8 @@ import android.graphics.BitmapFactory
 import android.util.LruCache
 import androidx.annotation.DrawableRes
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
@@ -84,13 +84,17 @@ object ImageCache {
     }
 }
 
-/** The drawable as an [ImageBitmap] sized for a [reqWidth]×[reqHeight] px box; null while decoding. */
+/**
+ * The drawable as an [ImageBitmap] sized for a [reqWidth]×[reqHeight] px box; null while
+ * decoding. When [resId] changes, the state is replaced (not kept), so the new picture
+ * always shows: e.g. the share preview follows every wallpaper tap.
+ */
 @Composable
 fun rememberDrawableBitmap(@DrawableRes resId: Int, reqWidth: Int, reqHeight: Int): ImageBitmap? {
     val context = LocalContext.current
-    val cached = remember(resId, reqWidth, reqHeight) { ImageCache.peek(resId, reqWidth, reqHeight) }
-    val bitmap by produceState(cached, resId, reqWidth, reqHeight) {
-        if (value == null) value = ImageCache.load(context, resId, reqWidth, reqHeight)
+    val bitmap = remember(resId, reqWidth, reqHeight) { mutableStateOf(ImageCache.peek(resId, reqWidth, reqHeight)) }
+    LaunchedEffect(bitmap) {
+        if (bitmap.value == null) bitmap.value = ImageCache.load(context, resId, reqWidth, reqHeight)
     }
-    return bitmap
+    return bitmap.value
 }
