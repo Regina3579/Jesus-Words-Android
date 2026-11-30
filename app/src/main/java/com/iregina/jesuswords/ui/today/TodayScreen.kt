@@ -22,6 +22,8 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -336,7 +338,13 @@ fun ShareCapsuleButton(label: String, onClick: () -> Unit, modifier: Modifier = 
             .padding(horizontal = 28.dp, vertical = 14.dp),
     ) {
         Icon(painterResource(R.drawable.ic_image), contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
-        Text(label, style = style, maxLines = 1)
+        // One line that shrinks to fit narrow phones (the Tamil label is long).
+        BasicText(
+            label,
+            style = style,
+            maxLines = 1,
+            autoSize = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = 16.sp, stepSize = 0.5.sp),
+        )
     }
 }
 
