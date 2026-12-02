@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Jesus Words</string>
+    <string name="widget_name">Daily Bible Verse</string>
+    <string name="widget_description">Today\'s word of Jesus on your Home Screen, in English or Tamil.</string>
+    <string name="widget_preview_title">Jesus Words</string>
+    <string name="widget_preview_blessing">✨ Today\'s Blessing</string>
+    <string name="widget_preview_quote">“Come to me, all you who are weary and burdened, and I will give you rest.”</string>
+    <string name="widget_preview_reference">Matthew 11:28</string>
 </resources>
