@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget verse text: white with a shadow, shrinks from 15sp down to 7sp to fit its box. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_text"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:autoSizeMaxTextSize="15sp"
+    android:autoSizeMinTextSize="7sp"
+    android:autoSizeStepGranularity="0.5sp"
+    android:autoSizeTextType="uniform"
+    android:ellipsize="end"
+    android:fontFamily="@font/noto_serif_tamil_medium"
+    android:gravity="center"
+    android:shadowColor="#8C000000"
+    android:shadowDy="2"
+    android:shadowRadius="5"
+    android:textColor="#FFFFFFFF"
+    android:textSize="15sp" />

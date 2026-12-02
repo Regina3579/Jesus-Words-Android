@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget scrim: black 15% → 35% → 20%, top to bottom, so white text reads on bright art. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:startColor="#26000000"
+        android:centerColor="#59000000"
+        android:endColor="#33000000" />
+</shape>
