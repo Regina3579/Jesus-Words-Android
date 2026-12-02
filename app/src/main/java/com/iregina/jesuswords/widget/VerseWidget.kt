@@ -152,7 +152,10 @@ private fun SmallLayout(texts: WidgetTexts, size: DpSize) {
     ) {
         Image(ImageProvider(R.drawable.widget_cross), null, GlanceModifier.size(CROSS_WIDTH, CROSS_HEIGHT))
         Spacer(GlanceModifier.height(4.dp))
-        Label(texts.title, fonts.labelLayout, titleSp)
+        // In a Box: a RemoteViews child placed straight in a Column would take all the height.
+        Box(GlanceModifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            Label(texts.title, fonts.labelLayout, titleSp)
+        }
         Spacer(GlanceModifier.height(4.dp))
         Box(GlanceModifier.fillMaxWidth().defaultWeight(), contentAlignment = Alignment.Center) {
             Quote(texts.quote, fonts.quoteLayout(WidgetLayout.SMALL), quoteHeight, QUOTE_MIN_SP.getValue(WidgetLayout.SMALL), fonts)

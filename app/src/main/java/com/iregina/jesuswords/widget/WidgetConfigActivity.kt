@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -269,11 +270,11 @@ private fun WidgetPreview(word: JesusWord?, language: AppLanguage, design: Widge
             Row(verticalAlignment = Alignment.CenterVertically) {
                 LatinCrossIcon(16.dp)
                 Spacer(Modifier.width(6.dp))
-                Text(
-                    texts.title,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                AutoFitText(
+                    text = texts.title,
                     style = TextStyle(fontFamily = family, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color.White, shadow = shadow),
+                    minFontSize = 8.sp,
+                    maxLines = 1,
                     modifier = Modifier.weight(1f),
                 )
                 Spacer(Modifier.width(6.dp))
@@ -350,7 +351,7 @@ private fun DesignTile(design: WidgetDesign, today: LocalDate, isSelected: Boole
         },
         label = {
             Text(
-                if (surprise) "Daily Surprise\n(new every day)" else design.displayName,
+                if (surprise) "Daily Surprise\nnew every day" else design.displayName,
                 textAlign = TextAlign.Center,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -361,8 +362,9 @@ private fun DesignTile(design: WidgetDesign, today: LocalDate, isSelected: Boole
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(Color.Black.copy(alpha = 0.5f))
-                    .padding(horizontal = 4.dp, vertical = 6.dp)
-                    .height(26.dp),
+                    .height(44.dp)
+                    .wrapContentHeight(Alignment.CenterVertically)
+                    .padding(horizontal = 4.dp),
             )
         },
     )
