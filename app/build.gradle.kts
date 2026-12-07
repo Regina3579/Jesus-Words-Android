@@ -90,7 +90,7 @@ dependencies {
 
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.glance.appwidget)
-    implementation(libs.play.review.ktx)
+    implementation(libs.play.review)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
 
