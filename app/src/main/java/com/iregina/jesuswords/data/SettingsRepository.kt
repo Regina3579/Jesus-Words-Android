@@ -42,6 +42,8 @@ data class AppSettings(
     val favoriteVerseIds: List<Int> = emptyList(),
     val hasSeenLanguageTip: Boolean = false,
     val hasSeenThemesTip: Boolean = false,
+    /** The one-time Google Play rating request has been made. */
+    val hasRequestedReview: Boolean = false,
 ) {
     companion object {
         const val DEFAULT_REMINDER_HOUR = 7
@@ -100,6 +102,8 @@ class SettingsRepository(context: Context) {
 
     suspend fun setSeenThemesTip(seen: Boolean = true) = store.edit { it[Keys.SEEN_THEMES_TIP] = seen }
 
+    suspend fun setHasRequestedReview(done: Boolean = true) = store.edit { it[Keys.REQUESTED_REVIEW] = done }
+
     /** "Show Tips Again": both tips play once more. */
     suspend fun resetTips() = store.edit {
         it[Keys.SEEN_LANGUAGE_TIP] = false
@@ -119,6 +123,7 @@ class SettingsRepository(context: Context) {
         favoriteVerseIds = decodeIds(prefs[Keys.FAVORITES]),
         hasSeenLanguageTip = prefs[Keys.SEEN_LANGUAGE_TIP] ?: false,
         hasSeenThemesTip = prefs[Keys.SEEN_THEMES_TIP] ?: false,
+        hasRequestedReview = prefs[Keys.REQUESTED_REVIEW] ?: false,
     )
 
     private fun decodeIds(raw: String?): List<Int> =
@@ -140,6 +145,7 @@ class SettingsRepository(context: Context) {
         val FAVORITES = stringPreferencesKey("favoriteVerseIDs")
         val SEEN_LANGUAGE_TIP = booleanPreferencesKey("hasSeenLanguageTip")
         val SEEN_THEMES_TIP = booleanPreferencesKey("hasSeenThemesTip")
+        val REQUESTED_REVIEW = booleanPreferencesKey("hasRequestedReview")
     }
 
     private companion object {

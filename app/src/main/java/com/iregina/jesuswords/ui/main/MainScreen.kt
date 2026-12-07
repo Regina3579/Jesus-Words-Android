@@ -1,6 +1,7 @@
 package com.iregina.jesuswords.ui.main
 
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.runtime.LaunchedEffect
@@ -99,12 +100,26 @@ fun MainScreen(state: UiState, actions: MainActions, initialTab: MainTab = MainT
     }
 
     // Back closes the share screen, then the verse page, then returns to Today, then leaves.
-    BackHandler(enabled = shareWord != null || detail != null || pagerState.currentPage != MainTab.TODAY.ordinal) {
+    // On Today itself, Back asks before leaving (tester feedback: no accidental exits).
+    var askExit by remember { mutableStateOf(false) }
+    BackHandler {
         when {
             shareWord != null -> shareWord = null
             detail != null -> detail = null
-            else -> goTo(MainTab.TODAY)
+            pagerState.currentPage != MainTab.TODAY.ordinal -> goTo(MainTab.TODAY)
+            else -> askExit = true
         }
+    }
+    if (askExit) {
+        val activity = LocalActivity.current
+        ExitDialog(
+            language = state.language,
+            onStay = { askExit = false },
+            onExit = {
+                askExit = false
+                activity?.finish()
+            },
+        )
     }
 
     // Where the real controls are on screen, for the first-launch tips.

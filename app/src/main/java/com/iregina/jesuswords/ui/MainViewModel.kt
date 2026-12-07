@@ -12,6 +12,7 @@ import com.iregina.jesuswords.data.JesusWord
 import com.iregina.jesuswords.data.SettingsRepository
 import com.iregina.jesuswords.data.Wallpaper
 import com.iregina.jesuswords.reminders.ReminderScheduler
+import com.iregina.jesuswords.widget.WidgetUpdater
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -94,6 +95,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app), MainActions {
         ReminderScheduler.clearDelivered(app)
         viewModelScope.launch {
             ReminderScheduler.rescheduleFromSettings(app)
+            // Catches a missed midnight refresh (e.g. after the app was force-stopped).
+            runCatching { WidgetUpdater.refreshAll(app) }
             val word = content.filterNotNull().first().wordFor(date) ?: return@launch
             settingsRepository.recordShown(word.id, date, System.currentTimeMillis())
         }

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One line of widget text (title or pill): white with a shadow; size is set by the widget. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_text"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:ellipsize="end"
+    android:fontFamily="sans-serif-medium"
+    android:gravity="center"
+    android:includeFontPadding="false"
+    android:maxLines="1"
+    android:shadowColor="#8C000000"
+    android:shadowDy="2"
+    android:shadowRadius="4"
+    android:textColor="#FFFFFFFF"
+    android:textSize="12sp" />

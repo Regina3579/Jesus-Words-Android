@@ -14,6 +14,7 @@ import com.iregina.jesuswords.MainActivity
 import com.iregina.jesuswords.R
 import com.iregina.jesuswords.data.ContentRepository
 import com.iregina.jesuswords.data.SettingsRepository
+import com.iregina.jesuswords.widget.WidgetUpdater
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -68,13 +69,17 @@ class ReminderReceiver : BroadcastReceiver() {
     }
 }
 
-/** Re-creates the reminders after a reboot, app update, or clock / time-zone change. */
+/**
+ * Re-creates the reminders after a reboot, app update, or clock / time-zone change, and
+ * redraws the widgets (the day may have changed) with a fresh midnight refresh.
+ */
 class RescheduleReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val pending = goAsync()
         CoroutineScope(Dispatchers.Default).launch {
             try {
                 ReminderScheduler.rescheduleFromSettings(context.applicationContext)
+                WidgetUpdater.refreshAll(context.applicationContext)
             } finally {
                 pending.finish()
             }

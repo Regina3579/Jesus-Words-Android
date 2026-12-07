@@ -13,7 +13,11 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.Density
 import com.iregina.jesuswords.ui.share.ShareFlowScreen
 import com.iregina.jesuswords.ui.share.ShareImage
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import androidx.compose.ui.test.onRoot
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.iregina.jesuswords.data.AppLanguage
@@ -48,7 +52,7 @@ import java.time.ZoneId
 @Config(sdk = [35], qualifiers = "w393dp-h852dp-xxhdpi")
 class ScreenshotTest {
     @get:Rule
-    val compose = createComposeRule()
+    val compose = createAndroidComposeRule<ComponentActivity>()
 
     private val app get() = RuntimeEnvironment.getApplication()
     private val content get() = ContentRepository.get(app)
@@ -217,4 +221,56 @@ class ScreenshotTest {
     @Test fun tip_language() = tip("40_tip_language", state("sunrise_chapel", AppLanguage.ENGLISH, seenLanguageTip = false, seenThemesTip = false))
 
     @Test fun tip_themes() = tip("41_tip_themes", state("river_of_life", AppLanguage.ENGLISH, seenThemesTip = false))
+
+    // Back on Today asks before leaving (tester feedback); Back elsewhere returns to Today.
+    private fun pressBack() {
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        compose.waitForIdle()
+    }
+
+    private fun dialogShown() = compose.onAllNodes(isDialog()).fetchSemanticsNodes().isNotEmpty()
+
+    private fun exitDialog(name: String, state: UiState, question: String) {
+        preload(state.theme)
+        compose.setContent { MainScreen(state, NoActions) }
+        compose.waitForIdle()
+        pressBack()
+        compose.onNodeWithText(question).assertExists()
+        compose.onNode(isDialog()).captureRoboImage("build/screenshots/$name.png")
+    }
+
+    @Test fun exitDialog_english() =
+        exitDialog("50_exit_dialog_en", state("sunrise_chapel", AppLanguage.ENGLISH), "Do you want to exit the app?")
+
+    @Test fun exitDialog_tamil() =
+        exitDialog("51_exit_dialog_ta", state("gates_of_heaven", AppLanguage.TAMIL), "செயலியிலிருந்து வெளியேற விரும்புகிறீர்களா?")
+
+    @Test fun exitDialog_noKeepsTheAppOpen() {
+        compose.setContent { MainScreen(state("sunrise_chapel", AppLanguage.ENGLISH), NoActions) }
+        compose.waitForIdle()
+        pressBack()
+        assertTrue(dialogShown())
+        compose.onNodeWithText("No").performClick()
+        compose.waitForIdle()
+        assertFalse(dialogShown())
+        assertFalse(compose.activity.isFinishing)
+    }
+
+    @Test fun exitDialog_yesClosesTheApp() {
+        compose.setContent { MainScreen(state("sunrise_chapel", AppLanguage.ENGLISH), NoActions) }
+        compose.waitForIdle()
+        pressBack()
+        compose.onNodeWithText("Yes").performClick()
+        compose.waitForIdle()
+        assertTrue(compose.activity.isFinishing)
+    }
+
+    @Test fun back_onSettings_returnsToToday_withoutDialog() {
+        compose.setContent { MainScreen(state("sunrise_chapel", AppLanguage.ENGLISH), NoActions, initialTab = MainTab.SETTINGS) }
+        compose.waitForIdle()
+        pressBack()
+        assertFalse(dialogShown())
+        pressBack()
+        assertTrue(dialogShown())
+    }
 }

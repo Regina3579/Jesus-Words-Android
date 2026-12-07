@@ -38,6 +38,7 @@ jobs:
           cp app/build/outputs/apk/releaseTest/app-releaseTest.apk out/JesusWords-release-test.apk || true
           mkdir -p out/store && cp app/build/store-screenshots/*.png out/store/ 2>/dev/null || true
           cp app/build/screenshots/*.png out/ 2>/dev/null || true
+          for f in app/build/screenshots/widget/*.png; do [ -f "$f" ] && cp "$f" "out/widget_$(basename "$f")" || true; done
           ls -la out
 
       - name: Upload APK and screenshots
