@@ -57,6 +57,7 @@ import com.iregina.jesuswords.ui.UiState
 import com.iregina.jesuswords.ui.components.CapsuleShape
 import com.iregina.jesuswords.ui.components.PageHeader
 import com.iregina.jesuswords.ui.components.TabBarSpacer
+import com.iregina.jesuswords.support.AppLinks
 import com.iregina.jesuswords.ui.components.ThemeBackground
 import com.iregina.jesuswords.ui.components.contentCard
 import com.iregina.jesuswords.ui.components.plainClickable
@@ -64,7 +65,7 @@ import com.iregina.jesuswords.ui.theme.lineHeightWithSpacing
 import com.iregina.jesuswords.ui.theme.themeFontFamily
 import kotlinx.coroutines.delay
 
-/** The Settings page (SettingsView.swift): reminder time, Show Tips Again, About. */
+/** The Settings page (SettingsView.swift): reminder time, Show Tips Again, rate/share/feedback, About. */
 @Composable
 fun SettingsScreen(
     state: UiState,
@@ -94,6 +95,7 @@ fun SettingsScreen(
             )
             ReminderCard(state, onSaveReminder)
             ShowTipsRow(language, onShowTipsAgain)
+            SupportCard(language, family)
             AboutCard(language, family)
             TabBarSpacer()
         }
@@ -216,6 +218,55 @@ private fun ShowTipsRow(language: AppLanguage, onClick: () -> Unit) {
         )
         Icon(painterResource(R.drawable.ic_chevron_right), contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
     }
+}
+
+/** Rate, share and feedback (asked for by the closed-test testers). */
+@Composable
+private fun SupportCard(language: AppLanguage, family: androidx.compose.ui.text.font.FontFamily) {
+    val context = LocalContext.current
+    Column(
+        modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth().contentCard().padding(vertical = 8.dp),
+    ) {
+        Box(Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 4.dp)) {
+            CardTitle(R.drawable.ic_favorite, language.pick("Share & Support", "பகிர்வு & ஆதரவு"), family)
+        }
+        SupportRow(R.drawable.ic_star, language.pick("Rate this app", "இந்தச் செயலியை மதிப்பிடுங்கள்")) {
+            AppLinks.openStoreListing(context)
+        }
+        RowDivider()
+        SupportRow(R.drawable.ic_ios_share, language.pick("Share this app", "இந்தச் செயலியைப் பகிருங்கள்")) {
+            AppLinks.shareApp(context, language)
+        }
+        RowDivider()
+        SupportRow(R.drawable.ic_mail, language.pick("Send feedback", "கருத்துகளை அனுப்புங்கள்")) {
+            AppLinks.sendFeedback(context, language)
+        }
+    }
+}
+
+@Composable
+private fun SupportRow(icon: Int, title: String, onClick: () -> Unit) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .semantics { role = Role.Button }
+            .plainClickable(onClick = onClick)
+            .padding(horizontal = 20.dp, vertical = 14.dp),
+    ) {
+        Icon(painterResource(icon), contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
+        Text(
+            title,
+            style = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = Color.White),
+            modifier = Modifier.padding(start = 10.dp).weight(1f),
+        )
+        Icon(painterResource(R.drawable.ic_chevron_right), contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
+    }
+}
+
+@Composable
+private fun RowDivider() {
+    Box(Modifier.padding(horizontal = 20.dp).fillMaxWidth().height(1.dp).background(Color.White.copy(alpha = 0.2f)))
 }
 
 @Composable

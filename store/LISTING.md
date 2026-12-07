@@ -5,7 +5,7 @@ Everything to copy into Play Console. Limits are Google Play's: title 30, short 
 | Field | Value |
 |---|---|
 | App name (30 max) | `Jesus Words: Daily Bible Verse` (30) |
-| Short description (80 max) | `Daily words of Jesus in English & Tamil, with favourites, sharing and themes.` (77) |
+| Short description (80 max) | `Daily Bible verse from Jesus in English & Tamil: comfort, hope and a widget.` (76) |
 | Category | Lifestyle (same as iOS). Books & Reference also fits. |
 | Tags | Religion & spirituality / Bible |
 | Contact email | reginasubha@gmail.com |
@@ -15,20 +15,30 @@ Everything to copy into Play Console. Limits are Google Play's: title 30, short 
 | Feature graphic (1024×500 PNG) | `store/feature_graphic_1024x500.png` |
 | Phone screenshots (2–8, 9:16) | `store_01…06` PNGs in the "Android preview" release (1440×2560) |
 
-The "Home screen widgets" section of the iOS text is left out until the Android widget is released;
-add it back in the update that ships the widget.
+## Full description (version 1.1)
 
-## Full description
+Written for search (ASO): the phrases people type — *daily Bible verse*, *Bible verse of the day*,
+*comfort*, *hope*, *encouragement*, *daily spiritual reminder*, *Tamil Bible verses*, *prayer*,
+*devotion* — each appear naturally once or twice. Google Play's
+[metadata policy](https://support.google.com/googleplay/android-developer/answer/9898842) forbids
+repetitive or unrelated keywords, so do not add a keyword list.
+Length: 1733 of 4000 characters.
 
 ```
 Begin every day with the words of Jesus.
 
-Jesus Words brings you 365 daily Bible verses — the comforting, encouraging words of Jesus — in English and Tamil. Each morning a new verse reminds you that you are loved, you are not alone, and you need not be afraid.
+Jesus Words is a daily Bible verse app with 365 verses of Jesus — words of comfort, hope and encouragement — in English and Tamil. Each morning a new Bible verse of the day reminds you that you are loved, you are not alone, and you need not be afraid. A simple daily spiritual reminder for your quiet time, prayer or devotion.
 
-DAILY BIBLE VERSE
-• A new verse every day of the year, chosen to bring peace, courage and hope
+BIBLE VERSE OF THE DAY
+• A new verse from Jesus every day of the year, chosen to bring peace, courage and hope
 • Topics such as Don't Be Afraid, Don't Worry, I Am There For You, You Are Blessed and Pray & Receive
-• Switch between English and Tamil (திருவிவிலியம்) with one tap
+• Switch between English and Tamil Bible verses (திருவிவிலியம்) with one tap
+
+HOME SCREEN WIDGET
+• See today's verse on your home screen without opening the app
+• Small, medium and large sizes, in English or Tamil
+• 23 backgrounds, or "Daily Surprise" for a new picture every day
+• Updates by itself at midnight
 
 MY FAVOURITE VERSES
 • Tap the ♡ to save any verse — organised by topic, so encouragement is always close at hand
@@ -40,11 +50,23 @@ BEAUTIFUL THEMES & WALLPAPERS
 
 SHARE THE BLESSING
 • Turn today's verse into a beautiful image and share it on WhatsApp, Instagram and more
+• Share the app with family and friends from Settings
 
-GENTLE DAILY REMINDERS
-• Optional morning notification with your daily verse, in your chosen language
+GENTLE DAILY REMINDER
+• Optional notification with your daily verse at the time you choose, in your chosen language
 
 No account, no ads, no data collection. Your favourites and settings stay private on your device.
+
+We read every message. Tap Settings → Send feedback to tell us what you would like next.
+```
+
+## Release notes for version 1.1
+
+```
+What's new in 1.1:
+• Home screen widget: today's verse in English or Tamil, in three sizes, with 23 backgrounds or a Daily Surprise picture
+• Settings → Share & Support: rate the app, share it with friends, or send us feedback
+• Pressing Back on the Today screen now asks before closing the app
 ```
 
 ## Release notes for version 1.0
